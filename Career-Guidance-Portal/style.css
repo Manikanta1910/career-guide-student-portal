@@ -1,0 +1,617 @@
+/* Custom CSS Variables - Adjusted for cleaner look */
+:root {
+    --primary-color: #3B82F6; /* Azure Blue (Clean) */
+    --primary-dark: #2563EB; 
+    --accent-color: #FBBF24; /* Amber Yellow (Pop) */
+    --accent-dark: #D97706; 
+    --background-color: #F9FAFB; /* Off-White Background */
+    --card-background: #FFFFFF;
+    --text-color: #1F2937; 
+    --light-text-color: #6B7280; 
+    --border-color: #E5E7EB;
+    --shadow-subtle: 0 4px 6px rgba(0, 0, 0, 0.05); /* Soft shadow */
+    --shadow-lift: 0 10px 15px rgba(0, 0, 0, 0.1); /* Stronger shadow for lift */
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    scroll-behavior: smooth; 
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Global Animations --- */
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.section.animate-in {
+    animation: slideInUp 0.8s ease-out forwards;
+}
+
+
+/* --- Header & Navigation --- */
+.header {
+    background: var(--primary-color); 
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.header h1 {
+    font-size: 1.6rem; /* Reduced font size */
+    font-weight: 700;
+    display: inline-block;
+}
+#mainNav {
+    float: right;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.nav-item {
+    color: white;
+    text-decoration: none;
+    padding: 7px 12px; 
+    border-radius: 4px;
+    font-size: 0.95rem; /* Reduced font size */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+.nav-item.active {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Sections & Titles --- */
+.section {
+    padding: 70px 0;
+    opacity: 0; /* Initial state for JavaScript animation */
+    transition: opacity 0.6s ease-out; /* Fallback transition */
+}
+.section.active {
+    opacity: 1;
+}
+
+.section h2 {
+    font-size: 2.2rem; /* Reduced font size */
+    color: var(--primary-dark);
+    margin-bottom: 35px;
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    font-weight: 700;
+    display: block;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background-color: white; /* keep the content area white */
+    border: 5px solid #FBBF24; /* yellow border */
+    padding: 100px 20px;
+    position: relative;
+    border-radius: 16px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.hero-section h2 {
+    font-size: 3rem;
+    color: #2563EB; /* dark blue for contrast */
+    margin-bottom: 20px;
+}
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: #6B7280;
+}
+
+.career-chart img {
+    max-width: 90%;
+    height: auto;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lift); 
+    transition: transform 0.3s ease; 
+}
+.career-chart img:hover {
+    transform: scale(1.01); 
+}
+.chart-caption {
+    margin-top: 20px;
+    font-style: italic;
+    color: var(--light-text-color);
+}
+
+/* --- Card Styling --- */
+.card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: var(--border-radius-md); 
+    box-shadow: var(--shadow-subtle);
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Interactive Card Effect */
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15); /* Stronger visual lift */
+}
+.career-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    font-size: 1.3rem; /* Reduced font size */
+}
+
+/* --- Quiz Section --- */
+.quiz-container {
+    max-width: 800px; 
+    margin: 0 auto 40px; 
+    border-left: 5px solid var(--accent-color);
+}
+.quiz-container h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+.hobby-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.hobby-options label {
+    background-color: #EBF2FA; 
+    padding: 10px 18px; 
+    border-radius: 20px; 
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border: 1px solid #D1E0F1;
+    user-select: none;
+}
+.hobby-options label:hover {
+    background-color: #DDEBF9;
+    box-shadow: var(--shadow-subtle);
+}
+.hobby-options input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.1);
+    accent-color: var(--primary-color);
+}
+.cta-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    color: white;
+    border: none;
+    background-color: var(--accent-color);
+    font-size: 1rem; 
+    font-weight: 700;
+    border-radius: var(--border-radius-sm);
+    box-shadow: 0 4px 0 var(--accent-dark); /* Solid 3D effect */
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.cta-button:hover {
+    background-color: var(--accent-dark);
+    transform: translateY(2px); /* Clicked/Pressed effect */
+    box-shadow: 0 2px 0 var(--accent-dark);
+}
+.cta-button:disabled {
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+.result {
+    margin-top: 20px;
+    padding: 18px;
+    border-left: 6px solid var(--primary-color); 
+    background-color: rgba(59, 130, 246, 0.1);
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-subtle);
+}
+.result strong {
+    color: var(--primary-dark);
+}
+.social-share {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.social-share img {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.2s ease;
+}
+.social-share img:hover {
+    transform: scale(1.15);
+}
+
+
+/* --- Career Options Section & Search --- */
+#careers .sub {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--light-text-color);
+}
+#careerSearch {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    margin: 0 auto 30px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+#careerSearch:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.5); /* Blue glow on focus */
+}
+
+/* --- Tabs --- */
+.tabs {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto 30px;
+    background-color: var(--card-background);
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-subtle);
+    padding: 5px; 
+}
+.tab {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--light-text-color);
+    border-radius: var(--border-radius-sm);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.tab:hover {
+    background-color: #F0F0F0;
+    color: var(--text-color);
+}
+.tab.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: var(--shadow-subtle);
+}
+
+/* --- Grid & Career Cards --- */
+.grid {
+    display: grid;
+    gap: 25px;
+}
+.cols-3 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.career-card {
+    padding: 20px;
+}
+.details-toggle {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 6px 12px;
+    margin-top: 10px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.details-toggle:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+.career-details { 
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    border-left: 4px solid var(--accent-color);
+    background-color: rgba(251, 191, 36, 0.08); 
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+    animation: fadeIn 0.4s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Exams & Scholarships --- */
+.resource-card {
+    text-align: center;
+    border-left: 5px solid var(--accent-color);
+}
+.resource-card h3 {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+}
+.chip-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+.chip {
+    padding: 8px 16px; 
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 20px; 
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+.accent-chip {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+.accent-chip:hover {
+    background-color: var(--accent-dark);
+    color: white;
+}
+
+/* --- Contact Section --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+.contact-form-container {
+    border-left: 5px solid var(--primary-color);
+}
+.contact-form-container h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+.form-group label {
+    font-weight: 600;
+}
+.form-group input, .form-group textarea {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+.developer-info {
+    text-align: center;
+    border-right: 5px solid var(--accent-color);
+}
+.dev-photo {
+    width: 100px;
+    height: 100px;
+    border: 3px solid var(--primary-color); 
+}
+.role {
+    color: var(--light-text-color);
+}
+.message {
+    padding: 12px;
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    font-style: italic;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: #34495E;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.95rem;
+    margin-top: 50px;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    .header .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    #mainNav {
+        float: none;
+        margin-top: 10px;
+        justify-content: center;
+    }
+    .section h2 { font-size: 1.8rem; }
+    .hero-section h2 { font-size: 2.2rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .tabs { max-width: 100%; }
+    .tab { width: calc(50% - 5px); }
+    .grid.cols-3 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .header h1 { font-size: 1.4rem; }
+    .tab { width: 100%; }
+}
+/* --- About Section Image Circle --- */
+.about img,
+.dev-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%; /* makes image circular */
+  object-fit: cover;  /* keeps face/image centered neatly */
+  border: 3px solid var(--primary-color); /* optional: adds border ring */
+  box-shadow: var(--shadow-lift);
+}
+/* --- Home Section Colorful Animations --- */
+.hero-section {
+    background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 50%, #FFFB91 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Career Icons */
+.hero-section .floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hero-section .floating-icons span {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 8s infinite ease-in-out;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% { transform: translateY(100%) rotate(0deg); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-100%) rotate(360deg); opacity: 0; }
+}
+
+/* Example: Different positions for multiple icons */
+.hero-section .floating-icons span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.hero-section .floating-icons span:nth-child(2) { left: 30%; animation-delay: 2s; }
+.hero-section .floating-icons span:nth-child(3) { left: 50%; animation-delay: 4s; }
+.hero-section .floating-icons span:nth-child(4) { left: 70%; animation-delay: 1s; }
+.hero-section .floating-icons span:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+.hero-section {
+    background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 50%, #FFFB91 100%);
+}
+/* ======================================= */
+/* 5. Career Strategy Section (#career_strategy) */
+/* ======================================= */
+
+#career_strategy .container {
+    /* Optional: Add some padding specific to this new content */
+    padding-top: 20px;
+}
+
+.strategy-grid {
+    display: grid;
+    /* 2 columns on desktops, 1 column on mobiles */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 25px; /* Space between the cards */
+    margin-top: 30px;
+}
+
+.pillar-card {
+    /* Inherits general .card styles, but adds specific padding/design */
+    padding: 25px;
+    border-left: 5px solid #007bff; /* Blue accent for Pillars */
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #f7f9fc; /* Light background to make them stand out */
+    min-height: 220px; /* Ensures consistent height across all pillar cards */
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.pillar-card h3 {
+    color: #1a1a1a;
+    font-size: 1.4rem;
+    margin-top: 0;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.pillar-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.pillar-card ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.pillar-card ul li {
+    font-weight: 500;
+    color: #007bff;
+    margin-top: 5px;
+}
+
+/* --- Success Stories Sub-section --- */
+
+.success-stories-container h3 {
+    text-align: center;
+    color: #28a745; /* Green color for success */
+    margin-bottom: 25px;
+}
+
+.story-grid {
+    display: grid;
+    /* 3 columns on desktops */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.story-card {
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ======================================= */
+/* END OF NEW STYLES */
+/* ======================================= */
+/* --- Career Map Image Styling to control size and centering --- */
+.career-map-image {
+    max-width: 90%; /* Reduces the image size to 90% of the card width */
+    height: auto;
+    margin: 15px auto; /* Centers the image horizontally on the card */
+    border: 1px solid #ddd;
+    border-radius: 8px; 
+    display: block; /* Ensures the image is centered */
+}
+
+/* Adds extra space between the two maps (Engineering & Medicine) inside the same card */
+.career-map-container img:first-child {
+    margin-bottom: 30px; 
+}
